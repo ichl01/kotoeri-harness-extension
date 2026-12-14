@@ -34,5 +34,6 @@ jobs:
           -project "safari/kotoeri-harness Extension/kotoeri-harness Extension.xcodeproj"
           -scheme "kotoeri-harness Extension"
           -configuration Release
-          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGN_IDENTITY="-"
+          CODE_SIGNING_REQUIRED=NO
           build

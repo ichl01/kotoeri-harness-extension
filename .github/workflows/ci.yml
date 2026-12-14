@@ -31,8 +31,8 @@ jobs:
       - name: Build Safari Extension macOS app
         run: >
           xcodebuild
-          -project "safari/ime-harness Extension/ime-harness Extension.xcodeproj"
-          -scheme "ime-harness Extension (macOS)"
+          -project "safari/kotoeri-harness Extension/kotoeri-harness Extension.xcodeproj"
+          -scheme "kotoeri-harness Extension"
           -configuration Release
           CODE_SIGNING_ALLOWED=NO
           build

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "ime-harness Collector",
+  "name": "kotoeri-harness Collector",
   "version": "0.1.0",
   "description": "Collects terms from liked/bookmarked posts and read articles to your local ime-harness daemon.",
   "permissions": ["storage"],
@@ -19,6 +19,6 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "ime-harness Collector"
+    "default_title": "kotoeri-harness Collector"
   }
 }

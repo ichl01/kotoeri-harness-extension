@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  safari-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build:safari
+      - name: Build Safari Extension macOS app
+        run: >
+          xcodebuild
+          -project "safari/ime-harness Extension/ime-harness Extension.xcodeproj"
+          -scheme "ime-harness Extension (macOS)"
+          -configuration Release
+          CODE_SIGNING_ALLOWED=NO
+          build

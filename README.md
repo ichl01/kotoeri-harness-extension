@@ -1,6 +1,14 @@
 # kotoeri-harness-extension
 
-Chrome / Arc / Safari 向けの Manifest V3 ブラウザ拡張です。X・Threads・Discord Web での「いいね・ブックマーク・投稿」や、しっかり読んだ Web 記事・Wikipedia のテキストをローカルで動作する [`kotoeri-harness daemon`](https://github.com/ichl01/kotoeri-harness)（`http://127.0.0.1:48123/ingest`）へ送信します。
+**普段ブラウザで見ている記事や SNS の「いいね」から、Mac の日本語入力の辞書を勝手に育てるブラウザ拡張（Chrome / Arc / Safari 対応）です。**
+
+### ユーザー視点でできること
+
+- **SNS で反応した投稿から流行語・固有名詞を拾う**: X・Threads・Discord Web で「いいね」「ブックマーク」「投稿・リアクション」をした投稿の言葉をローカルの [`kotoeri-harness`](https://github.com/ichl01/kotoeri-harness) へ送り、変換辞書に自動で取り込みます。
+- **しっかり読んだ記事や Wikipedia からも語彙を覚える**: 15 秒以上開いた記事や Wikipedia ページの冒頭から専門用語を拾います（ページ内のふりがな `<ruby>` もそのまま読みとして送ります）。
+- **外部サーバーには一切送らない**: 通信先は自分の Mac 上の `127.0.0.1` のみで、シークレットウィンドウやパスワード・API キーらしい文字列は自動で除外します。
+
+---
 
 ## 特徴とプライバシー設計
 

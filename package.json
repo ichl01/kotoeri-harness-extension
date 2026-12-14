@@ -1,0 +1,15 @@
+{
+  "name": "ime-harness-extension",
+  "version": "0.1.0",
+  "description": "Chrome / Arc Manifest V3 extension that forwards browsed & liked text to local ime-harness daemon",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rm -rf dist && tsc && cp -r public/* dist/",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "typescript": "^5.7.3"
+  }
+}

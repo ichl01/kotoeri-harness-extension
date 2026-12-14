@@ -15,11 +15,11 @@ fi
 
 xcrun safari-web-extension-converter dist \
   --project-location safari \
-  --app-name "kotoeri-harness Extension" \
-  --bundle-identifier dev.kotoeri-harness.extension \
+  --app-name "KotoeriHarness" \
+  --bundle-identifier dev.kotoeri-harness.app \
   --macos-only \
   --no-prompt \
   --force
 
-echo "Generated Xcode project at ./safari/kotoeri-harness Extension/"
+echo "Generated Xcode project at ./safari/KotoeriHarness/"
 echo "Open it in Xcode and run Build/Run, then enable the extension in Safari Settings > Extensions."

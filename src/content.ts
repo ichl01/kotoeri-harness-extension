@@ -1,6 +1,8 @@
-// Content script for Chrome / Arc (no ES module imports so MV3 loads it directly).
+// Content script for Chrome / Arc / Safari (no ES module imports so MV3 loads it directly).
 (() => {
-  if (typeof chrome !== "undefined" && chrome.extension?.inIncognitoContext) {
+  const api = (globalThis as unknown as { browser?: typeof chrome; chrome?: typeof chrome }).browser
+    ?? (globalThis as unknown as { chrome?: typeof chrome }).chrome;
+  if (!api || api.extension?.inIncognitoContext) {
     return;
   }
 
@@ -34,7 +36,7 @@
       return;
     }
     sentSet.add(trimmed);
-    chrome.runtime.sendMessage({
+    api?.runtime.sendMessage({
       type: "IME_HARNESS_INGEST",
       text: trimmed,
       detail

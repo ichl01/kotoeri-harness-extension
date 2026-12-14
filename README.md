@@ -1,6 +1,6 @@
 # ime-harness-extension
 
-Chrome / Arc 向けの Manifest V3 ブラウザ拡張です。X・Threads・Discord Web での「いいね・ブックマーク・投稿」や、しっかり読んだ Web 記事・Wikipedia のテキストをローカルで動作する [`ime-harness daemon`](https://github.com/ichl01/ime-harness)（`http://127.0.0.1:48123/ingest`）へ送信します。
+Chrome / Arc / Safari 向けの Manifest V3 ブラウザ拡張です。X・Threads・Discord Web での「いいね・ブックマーク・投稿」や、しっかり読んだ Web 記事・Wikipedia のテキストをローカルで動作する [`ime-harness daemon`](https://github.com/ichl01/ime-harness)（`http://127.0.0.1:48123/ingest`）へ送信します。
 
 ## 特徴とプライバシー設計
 
@@ -28,6 +28,15 @@ npm run build
 3. 右上の **デベロッパー モード** をオンにします。
 4. **パッケージ化されていない拡張機能を読み込む** をクリックし、このリポジトリの `dist/` フォルダを選択します。
 5. 拡張機能のポップアップを開き、ステータスが緑色の `Connected` になっていれば完了です。
+
+## Safari への読み込み手順（macOS + Xcode が必要）
+
+Safari はフォルダ単位の拡張読み込みに対応していないため、Apple 公式の `safari-web-extension-converter` で macOS アプリとしてラップします。
+
+1. `npm install && npm run build:safari` を実行すると、`./safari/ime-harness Extension/` に Xcode プロジェクトが生成されます。
+2. 生成された `.xcodeproj` を Xcode で開き、ビルド・実行します。
+3. Safari の **設定 > 拡張機能** で `ime-harness Extension` を有効にし、「すべての Web サイト」のアクセスを許可します。
+   - 開発版として unsigned の拡張を動かす場合は、Safari の **設定 > 詳細 > Web デベロッパ用の機能を表示** をオンにし、**開発 > 署名されていない拡張機能を許可** にチェックを入れてください。
 
 ## テスト
 

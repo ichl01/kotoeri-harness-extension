@@ -16,7 +16,7 @@ fi
 xcrun safari-web-extension-converter dist \
   --project-location safari \
   --app-name "KotoeriHarness" \
-  --bundle-identifier dev.kotoeri-harness.app \
+  --bundle-identifier dev.kotoeri-harness.KotoeriHarness \
   --macos-only \
   --no-prompt \
   --force

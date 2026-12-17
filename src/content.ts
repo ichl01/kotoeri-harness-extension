@@ -3,7 +3,7 @@
   const api =
     (globalThis as unknown as { browser?: typeof chrome; chrome?: typeof chrome }).browser ??
     (globalThis as unknown as { chrome?: typeof chrome }).chrome;
-  if (!api || api.extension?.inIncognitoContext) {
+  if (!api || api.extension?.inIncognitoContext || location.hostname === "[::1]" || location.hostname === "::1") {
     return;
   }
 
@@ -73,6 +73,10 @@
     return h === d || h.endsWith(`.${d}`);
   }
 
+  function isUserExcludedHost(host: string): boolean {
+    return excludedHosts.some((domain) => isHost(host, domain));
+  }
+
   function isDwellAllowedHost(host: string): boolean {
     const h = host.trim().toLowerCase();
     if (!h) return false;
@@ -126,18 +130,11 @@
   }
 
   function sendSnippet(text: string, detail: string) {
-    if (!isEnabled) return;
+    if (!isEnabled || isUserExcludedHost(location.hostname)) return;
     const trimmed = text.trim();
     if (trimmed.length < 10 || sentSet.has(trimmed)) {
       return;
     }
-    if (sentSet.size >= MAX_SENT_SET) {
-      const oldest = sentSet.values().next().value;
-      if (oldest !== undefined) {
-        sentSet.delete(oldest);
-      }
-    }
-    sentSet.add(trimmed);
     try {
       Promise.resolve(
         api?.runtime.sendMessage({
@@ -145,7 +142,19 @@
           text: trimmed,
           detail: sanitizeDetailUrl(detail)
         })
-      ).catch(() => {});
+      )
+        .then((res: { ok?: boolean } | undefined) => {
+          if (res?.ok) {
+            if (sentSet.size >= MAX_SENT_SET) {
+              const oldest = sentSet.values().next().value;
+              if (oldest !== undefined) {
+                sentSet.delete(oldest);
+              }
+            }
+            sentSet.add(trimmed);
+          }
+        })
+        .catch(() => {});
     } catch {
       // Ignore Extension context invalidated errors
     }
@@ -155,7 +164,7 @@
   document.addEventListener(
     "click",
     (event) => {
-      if (!isEnabled) return;
+      if (!isEnabled || isUserExcludedHost(location.hostname)) return;
       const target = event.target as HTMLElement | null;
       if (!target) return;
 
@@ -227,6 +236,7 @@
   }
 
   function checkDwellCapture() {
+    if (!isEnabled) return;
     const pageKey = sanitizeDetailUrl(location.href);
     if (pageKey !== currentPageKey) {
       resetDwellForPage(pageKey);
@@ -234,7 +244,7 @@
     }
 
     flushVisibleTime();
-    if (capturedForPage || !isEnabled || document.visibilityState !== "visible") {
+    if (capturedForPage || document.visibilityState !== "visible") {
       return;
     }
     if (visibleMs < DWELL_MS) {

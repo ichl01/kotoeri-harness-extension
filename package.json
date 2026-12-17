@@ -1,7 +1,7 @@
 {
   "name": "kotoeri-harness-extension",
   "version": "0.1.0",
-  "description": "Chrome / Arc Manifest V3 extension that forwards browsed & liked text to local ime-harness daemon",
+  "description": "Chrome / Arc / Safari Manifest V3 extension that forwards browsed & liked text to local kotoeri-harness daemon",
   "private": true,
   "type": "module",
   "scripts": {

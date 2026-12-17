@@ -53,10 +53,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 10px;
     }
+    .row[hidden] { display: none; }
     .row:last-child { margin-bottom: 0; }
     label { font-weight: 600; color: #4A5568; }
+    .exclude-label {
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     input[type="number"] {
       width: 96px;
       padding: 6px 8px;
@@ -90,30 +98,42 @@
       font-size: 12px;
       color: #64748B;
     }
+    .feedback {
+      min-height: 18px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #166534;
+      text-align: right;
+    }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="header">
       <h1>kotoeri-harness</h1>
-      <span id="daemon-status" class="badge">Checking</span>
+      <span id="daemon-status" class="badge">確認中</span>
     </div>
     <div class="row">
-      <label for="enabled-toggle">Collection</label>
+      <label for="enabled-toggle">自動収集</label>
       <input id="enabled-toggle" type="checkbox" />
     </div>
     <div class="row">
-      <label for="port-input">Daemon Port</label>
-      <input id="port-input" type="number" min="1" max="65535" value="48123" />
+      <label for="port-input">デーモンポート</label>
+      <input id="port-input" type="number" min="1024" max="65535" step="1" value="48123" />
+    </div>
+    <div id="exclude-row" class="row" hidden>
+      <label for="exclude-toggle" id="exclude-host-label" class="exclude-label">このサイトを除外</label>
+      <input id="exclude-toggle" type="checkbox" />
     </div>
     <div class="actions">
-      <button id="save-btn" type="button">Save</button>
-      <button id="refresh-btn" class="secondary" type="button">Refresh</button>
+      <button id="save-btn" type="button">保存</button>
+      <button id="refresh-btn" class="secondary" type="button">再確認</button>
     </div>
+    <div id="save-feedback" class="feedback" aria-live="polite"></div>
   </div>
   <div class="card">
     <div class="row">
-      <span class="meta">Sent snippets</span>
+      <span class="meta">送信済みスニペット</span>
       <strong id="sent-count">0</strong>
     </div>
   </div>
